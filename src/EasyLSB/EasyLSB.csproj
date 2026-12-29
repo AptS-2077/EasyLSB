@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/EasyLSB.ico</ApplicationIcon>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -13,6 +14,7 @@
     <Version>0.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/EasyLSB.ico" />
     <Resource Include="Assets/Banner.png" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="LICENSE" />
     <EmbeddedResource Include="../../THIRD-PARTY.txt" LogicalName="THIRD-PARTY.txt" />
