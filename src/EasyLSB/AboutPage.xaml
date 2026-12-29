@@ -33,7 +33,7 @@
                 <TextBlock FontSize="27" FontWeight="SemiBold" Text="关于 EasyLSB" />
             </DockPanel>
 
-            <Image Source="/Assets/Banner.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+            <Image Source="/EasyLSB;component/Assets/Banner.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
                 AutomationProperties.Name="EasyLSB · 月夜山湖与林间篝火" />
 
             <Border Margin="0,18,0,0" CornerRadius="10" BorderThickness="1" Padding="18,0"

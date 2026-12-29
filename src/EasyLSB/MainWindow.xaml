@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:EasyLSB"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    Title="EasyLSB" Icon="/Assets/EasyLSB.ico" Width="930" Height="690" MinWidth="740" MinHeight="570"
+    Title="EasyLSB" Icon="/EasyLSB;component/Assets/EasyLSB.ico" Width="930" Height="690" MinWidth="740" MinHeight="570"
     WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True"
     WindowBackdropType="Auto" UseLayoutRounding="True"
     Loaded="OnLoaded" AllowDrop="True" PreviewDrop="OnDrop" PreviewDragOver="OnDragOver"
@@ -46,7 +46,7 @@
     <DockPanel>
         <ui:TitleBar DockPanel.Dock="Top" Title="EasyLSB">
             <ui:TitleBar.Icon>
-                <ui:ImageIcon Source="/Assets/EasyLSB.ico" />
+                <ui:ImageIcon Source="/EasyLSB;component/Assets/EasyLSB.ico" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
         <Grid IsEnabled="{Binding Ready}">

@@ -13,10 +13,10 @@ internal static class Program
     [STAThread]
     private static int Main()
     {
-        // Resolve the application's pack URIs just as the standalone executable does.
-        Application.ResourceAssembly = typeof(App).Assembly;
         var app = new App();
         app.InitializeComponent();
+        // This test host has a different entry assembly from the application.
+        app.StartupUri = new Uri("/EasyLSB;component/MainWindow.xaml", UriKind.Relative);
         app.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
         {
             try
