@@ -24,6 +24,9 @@ jobs:
         run: dotnet restore EasyLSB.slnx
       - name: Test the image and text codecs
         run: dotnet test tests/EasyLSB.Tests -c Release --no-restore
+      - name: Check navigation themes, the About page and icon
+        timeout-minutes: 3
+        run: dotnet run --project tests/EasyLSB.UiChecks -c Release --no-restore
       - name: Publish the standalone Windows app
         run: dotnet publish src/EasyLSB -c Release --no-restore -o artifacts/win-x64
       - name: Verify single-file startup and calculate SHA-256
@@ -32,6 +35,11 @@ jobs:
         run: |
           $exe = Get-Item ./EasyLSB.exe
           if (@(Get-ChildItem -File).Count -ne 1) { throw "Unexpected extra output files" }
+          $version = $exe.VersionInfo.ProductVersion.Split('+')[0]
+          Write-Host "Testing EasyLSB $version"
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Release tag does not match the executable version"
+          }
           $app = Start-Process -FilePath $exe.FullName -PassThru
           try {
             $deadline = (Get-Date).AddSeconds(45)
