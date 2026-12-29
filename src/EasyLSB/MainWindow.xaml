@@ -9,6 +9,7 @@
     PreviewKeyDown="OnKeyDown">
     <Window.Resources>
         <Style x:Key="Nav" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Setter Property="Height" Value="44" />
             <Setter Property="Margin" Value="0,2" />
             <Setter Property="Cursor" Value="Hand" />
