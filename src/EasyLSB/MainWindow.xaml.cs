@@ -80,8 +80,15 @@ public partial class MainWindow : FluentWindow
         finally { model.Busy = false; }
     }
 
-    private async void HidePage(object sender, RoutedEventArgs e) => await Run(() => model.ChangeModeAsync(false));
-    private async void ReadPage(object sender, RoutedEventArgs e) => await Run(() => model.ChangeModeAsync(true));
+    private async void HidePage(object sender, RoutedEventArgs e)
+    {
+        if (model.Reading) await Run(() => model.ChangeModeAsync(false));
+    }
+
+    private async void ReadPage(object sender, RoutedEventArgs e)
+    {
+        if (!model.Reading) await Run(() => model.ChangeModeAsync(true));
+    }
 
     private Task Open(string path) => Run(() => model.LoadAsync(() =>
     {
@@ -102,7 +109,7 @@ public partial class MainWindow : FluentWindow
     private void OnDragOver(object sender, DragEventArgs e)
     {
         if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return;
-        e.Effects = model.Ready ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Effects = model.Ready && AboutTab.IsChecked != true ? DragDropEffects.Copy : DragDropEffects.None;
         e.Handled = true;
     }
 
@@ -110,13 +117,14 @@ public partial class MainWindow : FluentWindow
     {
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] paths) return;
         e.Handled = true;
+        if (AboutTab.IsChecked == true || model.Busy) return;
         if (paths.Length == 1) await Open(paths[0]);
         else model.Status = "请每次拖入一张图片。";
     }
 
     private async void OnKeyDown(object sender, KeyEventArgs e)
     {
-        if (Keyboard.Modifiers != ModifierKeys.Control || !model.Ready) return;
+        if (AboutTab.IsChecked == true || Keyboard.Modifiers != ModifierKeys.Control || !model.Ready) return;
         if (e.Key == Key.O)
         {
             e.Handled = true;
@@ -162,11 +170,4 @@ public partial class MainWindow : FluentWindow
         }
         catch (System.Runtime.InteropServices.ExternalException) { model.Status = "剪贴板正忙，请重试。"; }
     }
-
-    private void About(object sender, RoutedEventArgs e) =>
-        System.Windows.MessageBox.Show(this,
-            "EasyLSB  0.1.0\n\n将 UTF-8 明文写入图片，自动校验和纠错。内容没有加密。\n\n" +
-            "支持 PNG、JPEG、BMP、WebP 和 TIFF。动画或多页图片仅取第一帧。\n" +
-            "分享时请发送原始 PNG 文件，压缩或缩放可能损坏文字。",
-            "关于 EasyLSB", System.Windows.MessageBoxButton.OK, MessageBoxImage.Information);
 }

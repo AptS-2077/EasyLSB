@@ -13,6 +13,7 @@
     <Version>0.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/Banner.png" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="LICENSE" />
     <EmbeddedResource Include="../../THIRD-PARTY.txt" LogicalName="THIRD-PARTY.txt" />
     <ProjectReference Include="../EasyLSB.Core/EasyLSB.Core.csproj" />
