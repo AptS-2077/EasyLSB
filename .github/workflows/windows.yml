@@ -1,0 +1,85 @@
+name: Windows build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore dependencies
+        run: dotnet restore EasyLSB.slnx
+      - name: Test the image and text codecs
+        run: dotnet test tests/EasyLSB.Tests -c Release --no-restore
+      - name: Publish the standalone Windows app
+        run: dotnet publish src/EasyLSB -c Release --no-restore -o artifacts/win-x64
+      - name: Verify single-file startup and calculate SHA-256
+        shell: pwsh
+        working-directory: artifacts/win-x64
+        run: |
+          $exe = Get-Item ./EasyLSB.exe
+          if (@(Get-ChildItem -File).Count -ne 1) { throw "Unexpected extra output files" }
+          $app = Start-Process -FilePath $exe.FullName -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(45)
+            do {
+              Start-Sleep -Milliseconds 500
+              $app.Refresh()
+              if ($app.HasExited) { throw "EasyLSB exited with code $($app.ExitCode)" }
+              if ($app.MainWindowTitle -eq 'EasyLSB' -and $app.Responding) { break }
+              if ((Get-Date) -gt $deadline) { throw "EasyLSB did not open its main window" }
+            } while ($true)
+            Write-Host "EasyLSB opened a responsive main window."
+          } finally {
+            if (-not $app.HasExited) {
+              $null = $app.CloseMainWindow()
+              if (-not $app.WaitForExit(5000)) { $app.Kill() }
+            }
+          }
+          $digest = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  EasyLSB.exe" | Set-Content EasyLSB.exe.sha256 -Encoding ascii -NoNewline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLSB-win-x64
+          path: artifacts/win-x64/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: EasyLSB-win-x64
+      - name: Publish the verified Windows binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum --check EasyLSB.exe.sha256
+          cat > notes.md <<'NOTES'
+          Download **EasyLSB.exe** and run it on Windows 10 or 11 (x64). The app includes .NET and uses a Simplified Chinese interface.
+
+          Hide UTF-8 text in a PNG or extract it with automatic error correction. Share the original PNG as a file. The text is unencrypted.
+
+          下载 **EasyLSB.exe** 后双击运行，适用于 Windows 10 / 11 x64，无需安装 .NET。请以文件形式分享原始 PNG，隐藏的文字没有加密。
+          NOTES
+          gh release create "$TAG" EasyLSB.exe EasyLSB.exe.sha256 --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "EasyLSB $TAG" --notes-file notes.md

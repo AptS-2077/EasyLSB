@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EasyLSB.Core/EasyLSB.Core.csproj" />
+    <Project Path="src/EasyLSB/EasyLSB.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EasyLSB.Tests/EasyLSB.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 228" width="960" height="228" role="img" aria-labelledby="title desc">
+  <title id="title">EasyLSB</title>
+  <desc id="desc">A full moon above a mountain lake and a small campfire among the pines.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#191846"/><stop offset=".46" stop-color="#494697"/>
+      <stop offset=".79" stop-color="#b283c3"/><stop offset="1" stop-color="#ffbdab"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#af85c6"/><stop offset="1" stop-color="#48458c"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#fff1d5" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#bebaff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="firelight">
+      <stop stop-color="#ff942e" stop-opacity=".8"/>
+      <stop offset=".44" stop-color="#ff632e" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ff482e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="960" height="228" rx="16"/></clipPath>
+    <path id="spark" d="M0 -6V-2H2V0H6V2H2V4H0V8H-2V4H-4V2H-8V0H-4V-2H-2V-6Z"/>
+    <path id="pine" d="M0 0L-6 14H-3L-10 25H-5L-13 38H-2V46H2V38H13L5 25H10L3 14H6Z"/>
+    <pattern id="stars" width="227" height="114" patternUnits="userSpaceOnUse">
+      <path fill="#eeeaff" d="M17 24h2v2h-2zM51 76h2v2h-2zM113 41h2v2h-2zM165 83h2v2h-2zM219 12h2v2h-2z"/>
+      <path fill="#b5aff8" d="M34 42h1v1h-1zM87 28h1v1h-1zM136 106h1v1h-1zM191 52h1v1h-1zM149 9h1v1h-1z"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="188" fill="url(#sky)"/>
+    <rect width="960" height="118" fill="url(#stars)"/>
+    <g fill="#ffe1c4">
+      <use href="#spark" x="104" y="52"/><use href="#spark" x="819" y="61"/>
+      <use href="#spark" transform="translate(284 83) scale(.64)"/>
+      <use href="#spark" transform="translate(661 39) scale(.6)"/>
+    </g>
+    <g transform="translate(480 46)">
+      <circle r="69" fill="url(#moonlight)"/>
+      <circle r="29" fill="#fff7d6" opacity=".08"/>
+      <circle r="23" fill="#fff5cc"/>
+      <path fill="#f3dfb2" d="M-14 -11h6v4h4v5h-7v-3h-6v-4h3zM9 4h7v6h-4v3H7V8h2zM-9 10h4v4h-4zM7 -15h4v4H7z"/>
+    </g>
+    <text x="480" y="137" text-anchor="middle" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="61" font-weight="700" letter-spacing="-1.6">EasyLSB</text>
+    <path fill="#7161a8" d="M0 130L141 93L213 144L240 133L294 156L317 148L410 182H583L636 157L661 160L704 137L741 146L841 97L960 143V188H0Z"/>
+    <path fill="#464082" d="M0 103L70 118L134 153L178 139L246 175L298 166L388 187H590L710 159L762 165L805 142L828 145L912 97L960 112V188H0Z"/>
+    <path fill="url(#lake)" d="M0 185H960V228H0Z"/>
+    <path stroke="#efbfd0" opacity=".8" stroke-width="2" d="M376 186h194m-150 5h88m10 0h19m-73 5h54m-77 5h48m-13 6h32m-53 7h23"/>
+    <path fill="#292858" d="M0 143L54 149L133 182L226 187L300 199L236 208L0 213ZM960 131L886 149L831 178L711 185L630 195L734 210H960Z"/>
+    <g fill="#161939">
+      <path d="M0 157L87 180L170 203L334 223L375 228H0ZM960 147L882 185L806 199L611 228H960Z"/>
+      <use href="#pine" transform="translate(26 86) scale(2.2)"/><use href="#pine" transform="translate(64 124) scale(1.5)"/>
+      <use href="#pine" transform="translate(99 152)"/><use href="#pine" transform="translate(134 155) scale(1.2)"/>
+      <use href="#pine" transform="translate(843 153) scale(1.1)"/><use href="#pine" transform="translate(875 108) scale(2)"/>
+      <use href="#pine" transform="translate(905 126) scale(1.6)"/><use href="#pine" transform="translate(947 68) scale(2.5)"/>
+    </g>
+    <g transform="translate(169 210)">
+      <ellipse cy="-11" rx="46" ry="39" fill="url(#firelight)"/>
+      <ellipse rx="37" ry="6" fill="url(#firelight)"/>
+      <path fill="#321c32" d="M-15 0h30v3h-30z"/>
+      <path fill="#b65735" d="M-12 -5h6v2h11v2h7v4H6V1H-6v-2h-6z"/>
+      <path fill="#eb8a45" d="M-12 -1h7v-2H6v-2h6v4H5v2H-6v2h-6z"/>
+      <path fill="#ff5727" d="M-8 -5v-9h3v3h2v-7h3v-7h2v4h2v5h2v6h2v-4h2v9H7v2H-6v-2z"/>
+      <path fill="#ffb429" d="M-6 -6v-4h3v-4h3v-5h2v5h2v6h2v-3h2v5H5v3h-9v-3z"/>
+      <path fill="#fff5a5" d="M-3 -4v-4h2v-5h2v3h2v3h1v3z"/>
+      <path fill="#ffbe64" d="M-6 -25h2v2h-2zM3 -32h2v2H3zM-2 -39h2v2h-2zM8 -20h2v2H8z"/>
+    </g>
+  </g>
+</svg>
